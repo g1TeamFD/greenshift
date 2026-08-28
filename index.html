@@ -285,7 +285,7 @@ button, .company-card, .picker-btn, .action-card{-webkit-tap-highlight-color:tra
 <!-- ================= LANDING ================= -->
 <div id="screen-landing">
   <div class="logo">GREENSHIFT</div>
-  <div class="logo-sub">Become the CEO of a real, famous company — and find out how your decisions change an entire region! 🌍</div>
+  <div class="logo-sub">Become the CEO of a company — and find out how your decisions change an entire region! 🌍</div>
   <div class="landing-cards">
     <div class="landing-card">
       <div class="lc-emoji">🎛️</div>
@@ -306,8 +306,8 @@ button, .company-card, .picker-btn, .action-card{-webkit-tap-highlight-color:tra
     <button class="btn amber" onclick="rejoinLastGame()">↻ Rejoin my last game</button>
   </div>
   <p style="color:var(--dim2);font-size:11px;margin-top:30px;max-width:520px;text-align:center">
-    Companies shown are real organizations used as gameplay identities. All stats, events and outcomes here
-    are made up for fun — they're not real facts about how these companies actually perform.
+    All companies, stats, events and outcomes in this game are made up for fun — nothing here refers to any
+    real organization.
   </p>
 </div>
 
@@ -389,64 +389,77 @@ const METRIC_ICON = {water:"💧",energy:"⚡",food:"🌾",infra:"🏗️",logis
 const CORE_METRICS = ["water","energy","food","infra","logistics","tech","environment","gdp"];
 const DEFAULT_REGION = {population:50,gdp:60,water:70,energy:70,food:70,infra:65,logistics:65,tech:60,environment:60,collapsed:false};
 
-function mkCompany(id,name,country,sector){
-  return { id, name, country, sector, power:5, ownerId:null, ownerName:null };
+const COUNTRY_CODE = {Malaysia:"MY", Indonesia:"ID", Vietnam:"VN", Singapore:"SG", USA:"US"};
+const MASK_SECTOR_NAME = {
+  "Water":"Water Company","Energy":"Energy Company","Food & Agriculture":"Food Company",
+  "Logistics":"Logistics Company","Technology":"Tech Company","Construction":"Construction Company",
+  "Waste Management":"Waste Company","Manufacturing":"Manufacturing Co.","Finance":"Finance Company",
+  "Telecommunications":"Telecom Company","Retail":"Retail Company","Infrastructure":"Infrastructure Co."
+};
+function mkCompany(id,country,sector,code){
+  const masked = "The "+MASK_SECTOR_NAME[sector]+" ("+code+")";
+  return { id, name:masked, country, sector, power:5, ownerId:null, ownerName:null };
 }
 const COMPANY_SEED = [
-  ["c1","Tenaga Nasional Berhad","Malaysia","Energy"],
-  ["c2","Petronas","Malaysia","Manufacturing"],
-  ["c3","Air Selangor","Malaysia","Water"],
-  ["c4","Sime Darby Plantation","Malaysia","Food & Agriculture"],
-  ["c5","MISC Berhad","Malaysia","Logistics"],
-  ["c6","IJM Corporation","Malaysia","Construction"],
-  ["c7","Perusahaan Listrik Negara (PLN)","Indonesia","Energy"],
-  ["c8","PAM Jaya","Indonesia","Water"],
-  ["c9","Indofood","Indonesia","Food & Agriculture"],
-  ["c10","Telkom Indonesia","Indonesia","Telecommunications"],
-  ["c11","Astra International","Indonesia","Manufacturing"],
-  ["c12","Waste4Change","Indonesia","Waste Management"],
-  ["c13","Vietnam Electricity (EVN)","Vietnam","Energy"],
-  ["c14","Vinamilk","Vietnam","Food & Agriculture"],
-  ["c15","Vietnam Airlines","Vietnam","Logistics"],
-  ["c16","Vingroup","Vietnam","Construction"],
-  ["c17","Viettel","Vietnam","Telecommunications"],
-  ["c18","URENCO Hanoi","Vietnam","Waste Management"],
-  ["c19","Singapore Power (SP Group)","Singapore","Energy"],
-  ["c20","PUB Singapore","Singapore","Water"],
-  ["c21","Singtel","Singapore","Telecommunications"],
-  ["c22","PSA International","Singapore","Logistics"],
-  ["c23","DBS Bank","Singapore","Finance"],
-  ["c24","Keppel Corporation","Singapore","Infrastructure"],
-  ["c25","NextEra Energy","USA","Energy"],
-  ["c26","American Water Works","USA","Water"],
-  ["c27","Cargill","USA","Food & Agriculture"],
-  ["c28","FedEx","USA","Logistics"],
-  ["c29","Microsoft","USA","Technology"],
-  ["c30","Waste Management Inc.","USA","Waste Management"],
-  ["c31","Amazon","USA","Retail"],
-  ["c32","JPMorgan Chase","USA","Finance"],
-  ["c33","Maxis Berhad","Malaysia","Telecommunications"],
-  ["c34","Maybank","Malaysia","Finance"],
-  ["c35","AEON Malaysia","Malaysia","Retail"],
-  ["c36","DRB-HICOM","Malaysia","Manufacturing"],
-  ["c37","GoTo Group (Gojek)","Indonesia","Technology"],
-  ["c38","Bank Central Asia (BCA)","Indonesia","Finance"],
-  ["c39","Indomaret","Indonesia","Retail"],
-  ["c40","Wijaya Karya (WIKA)","Indonesia","Construction"],
-  ["c41","FPT Corporation","Vietnam","Technology"],
-  ["c42","Vietcombank","Vietnam","Finance"],
-  ["c43","Saigon Co.op","Vietnam","Retail"],
-  ["c44","Hoa Phat Group","Vietnam","Manufacturing"],
-  ["c45","Grab Holdings","Singapore","Technology"],
-  ["c46","NTUC FairPrice","Singapore","Retail"],
-  ["c47","Wilmar International","Singapore","Food & Agriculture"],
-  ["c48","ST Engineering","Singapore","Manufacturing"],
-  ["c49","Verizon Communications","USA","Telecommunications"],
-  ["c50","Caterpillar Inc.","USA","Manufacturing"]
+  ["c1","Malaysia","Energy"],
+  ["c2","Malaysia","Manufacturing"],
+  ["c3","Malaysia","Water"],
+  ["c4","Malaysia","Food & Agriculture"],
+  ["c5","Malaysia","Logistics"],
+  ["c6","Malaysia","Construction"],
+  ["c7","Indonesia","Energy"],
+  ["c8","Indonesia","Water"],
+  ["c9","Indonesia","Food & Agriculture"],
+  ["c10","Indonesia","Telecommunications"],
+  ["c11","Indonesia","Manufacturing"],
+  ["c12","Indonesia","Waste Management"],
+  ["c13","Vietnam","Energy"],
+  ["c14","Vietnam","Food & Agriculture"],
+  ["c15","Vietnam","Logistics"],
+  ["c16","Vietnam","Construction"],
+  ["c17","Vietnam","Telecommunications"],
+  ["c18","Vietnam","Waste Management"],
+  ["c19","Singapore","Energy"],
+  ["c20","Singapore","Water"],
+  ["c21","Singapore","Telecommunications"],
+  ["c22","Singapore","Logistics"],
+  ["c23","Singapore","Finance"],
+  ["c24","Singapore","Infrastructure"],
+  ["c25","USA","Energy"],
+  ["c26","USA","Water"],
+  ["c27","USA","Food & Agriculture"],
+  ["c28","USA","Logistics"],
+  ["c29","USA","Technology"],
+  ["c30","USA","Waste Management"],
+  ["c31","USA","Retail"],
+  ["c32","USA","Finance"],
+  ["c33","Malaysia","Telecommunications"],
+  ["c34","Malaysia","Finance"],
+  ["c35","Malaysia","Retail"],
+  ["c36","Malaysia","Manufacturing"],
+  ["c37","Indonesia","Technology"],
+  ["c38","Indonesia","Finance"],
+  ["c39","Indonesia","Retail"],
+  ["c40","Indonesia","Construction"],
+  ["c41","Vietnam","Technology"],
+  ["c42","Vietnam","Finance"],
+  ["c43","Vietnam","Retail"],
+  ["c44","Vietnam","Manufacturing"],
+  ["c45","Singapore","Technology"],
+  ["c46","Singapore","Retail"],
+  ["c47","Singapore","Food & Agriculture"],
+  ["c48","Singapore","Manufacturing"],
+  ["c49","USA","Telecommunications"],
+  ["c50","USA","Manufacturing"]
 ];
 function buildCompanyDB(){
   const out = {};
-  COMPANY_SEED.forEach(([id,name,country,sector])=>{ out[id]=mkCompany(id,name,country,sector); });
+  const counters = {};
+  COMPANY_SEED.forEach(([id,country,sector])=>{
+    counters[country] = (counters[country]||0)+1;
+    const code = (COUNTRY_CODE[country]||country.slice(0,2).toUpperCase())+'-'+String(counters[country]).padStart(2,'0');
+    out[id] = mkCompany(id,country,sector,code);
+  });
   return out;
 }
 
@@ -1160,7 +1173,7 @@ function networkSVG(companies, myId, pulse, heightPx){
 function howToHTML(){
   return '<h3>🎮 How to Play</h3><div class="modal-sub">It\'s easy!</div>'
     + '<ul class="howto-list">'
-    + '<li><span class="hn">🏢</span><span>You\'re the <b>CEO</b> of a real, famous company. Everything you do affects the whole region!</span></li>'
+    + '<li><span class="hn">🏢</span><span>You\'re the <b>CEO</b> of a company. Everything you do affects the whole region!</span></li>'
     + '<li><span class="hn">🎯</span><span>Each round, pick <b>ONE move</b>: <b>🚀 Grow</b> your company, <b>🤝 Team Up</b> with another CEO, or <b>🛡️ Help</b> the region.</span></li>'
     + '<li><span class="hn">⭐</span><span>Earn <b>Stars</b> for growing, teaming up, and helping. Most stars at the end wins!</span></li>'
     + '<li><span class="hn">🌍</span><span>Watch the <b>Region Dashboard</b> — if it runs out of a resource, <b>everyone</b> struggles. Work together!</span></li>'
